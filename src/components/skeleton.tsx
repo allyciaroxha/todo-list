@@ -1,8 +1,8 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import React from "react";
+import type { ComponentProps } from "react";
 
 export const skeletonVariants = cva(`
-    animate-pulse bg-gray-200
+    animate-pulse bg-gray-200 pointer-events-none
 `, {
     variants: {
         rounded: {
@@ -17,7 +17,7 @@ export const skeletonVariants = cva(`
 });
 
 interface SkeletonProps extends VariantProps<typeof skeletonVariants>,
-    React.ComponentProps<"div"> {}
+    ComponentProps<"div"> {}
 
 export default function Skeleton({
     rounded,

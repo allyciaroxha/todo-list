@@ -1,5 +1,5 @@
-import React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
+import type { ComponentProps, FC } from "react"
 
 export const iconVariants = cva("", {
     variants: {
@@ -14,8 +14,8 @@ export const iconVariants = cva("", {
 })
 
 //IconProps diz que Icon recebe propriedades normais de SVG, variantes do cva e um componente SVG; o Icon então renderiza esse componente recebido aplicando as classes configuradas.
-interface IconProps extends React.ComponentProps<"svg">, VariantProps<typeof iconVariants> {
-    svg: React.FC<React.ComponentProps<"svg">>
+interface IconProps extends ComponentProps<"svg">, VariantProps<typeof iconVariants> {
+    svg: FC<ComponentProps<"svg">>
 }
 
 export default function Icon({

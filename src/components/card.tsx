@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority"
-import React from 'react';
+import { createElement, type ComponentProps, type JSX } from "react";
 
 export const cardVariants = cva(
     `
@@ -20,8 +20,8 @@ export const cardVariants = cva(
 );
 
 interface CardProps extends VariantProps<typeof cardVariants>, 
-    React.ComponentProps<"div"> {
-        as?: keyof React.JSX.IntrinsicElements;
+    ComponentProps<"div"> {
+        as?: keyof JSX.IntrinsicElements;
     }
 
 export default function Card({
@@ -31,7 +31,7 @@ export default function Card({
     className,
     ...props
 }: CardProps) {
-    return React.createElement(
+    return createElement(
         as,
         {
             className: cardVariants({size, className}),
